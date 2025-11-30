@@ -8,6 +8,11 @@ import io.restassured.response.Response;
 import io.restassured.specification.FilterableRequestSpecification;
 import io.restassured.specification.FilterableResponseSpecification;
 
+/**
+ * Фильтр rest assured отображающий детальную информацию о запросе только если код ответа:<br/>
+ * 1. statusCode != ожидаемому
+ * 2. ожидаемый statusCode отсутствует и он >= 400
+ */
 public class AllureErrorLoggingFilter implements Filter {
 
   private final Integer status;
@@ -24,7 +29,7 @@ public class AllureErrorLoggingFilter implements Filter {
     boolean isNeedCustomFilter = status != null
         ? statusCode != status
         : statusCode >= 400;
-    return isNeedCustomFilter ? new AllureApiFilter().filter(requestSpec, response)
+    return isNeedCustomFilter ? new AllureRestAssuredFilter().filter(requestSpec, response)
         : cloneResponseIfNeeded(response, response.asByteArray());
   }
 

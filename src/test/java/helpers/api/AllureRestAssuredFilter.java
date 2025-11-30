@@ -22,7 +22,8 @@ import java.util.Objects;
 import java.util.Set;
 import java.util.TreeSet;
 
-public class AllureApiFilter implements Filter {
+// Фильтр rest assured
+public class AllureRestAssuredFilter implements Filter {
   private static final String HIDDEN_PLACEHOLDER = "[ BLACKLISTED ]";
 
   private String requestTemplatePath = "http-request.ftl";
@@ -31,22 +32,22 @@ public class AllureApiFilter implements Filter {
   private String responseAttachmentName;
 
 
-  public AllureApiFilter setRequestTemplate(final String templatePath) {
+  public AllureRestAssuredFilter setRequestTemplate(final String templatePath) {
     this.requestTemplatePath = templatePath;
     return this;
   }
 
-  public AllureApiFilter setResponseTemplate(final String templatePath) {
+  public AllureRestAssuredFilter setResponseTemplate(final String templatePath) {
     this.responseTemplatePath = templatePath;
     return this;
   }
 
-  public AllureApiFilter setRequestAttachmentName(final String requestAttachmentName) {
+  public AllureRestAssuredFilter setRequestAttachmentName(final String requestAttachmentName) {
     this.requestAttachmentName = requestAttachmentName;
     return this;
   }
 
-  public AllureApiFilter setResponseAttachmentName(final String responseAttachmentName) {
+  public AllureRestAssuredFilter setResponseAttachmentName(final String responseAttachmentName) {
     this.responseAttachmentName = responseAttachmentName;
     return this;
   }
